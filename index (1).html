@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christmas List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e6;
+    --card:#fffdf8;
+    --pine:#173628;
+    --pine-light:#28503f;
+    --gold:#c3984f;
+    --gold-soft:#e6d3a8;
+    --berry:#9c3b3b;
+    --ink:#2a2620;
+    --muted:#8a8171;
+    --line:#e3d9c4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(23,54,40,0.06), transparent 45%),
+      radial-gradient(circle at 100% 10%, rgba(156,59,59,0.05), transparent 40%),
+      var(--bg);
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    padding:48px 20px 80px;
+    min-height:100vh;
+  }
+  .wrap{max-width:680px;margin:0 auto;}
+
+  header{text-align:center;margin-bottom:8px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:44px;
+    margin:6px 0 4px;
+    color:var(--pine);
+  }
+  .sub{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:28px;
+  }
+  .lights{
+    height:14px;
+    margin:0 0 36px;
+    background-image: radial-gradient(circle, var(--gold) 2.5px, transparent 2.6px);
+    background-size: 22px 14px;
+    background-repeat: repeat-x;
+    background-position: center;
+    opacity:.6;
+  }
+
+  section.category{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 22px 16px;
+    margin-bottom:22px;
+    box-shadow:0 1px 2px rgba(23,54,40,0.04);
+  }
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:14px;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:10px;
+  }
+  .cat-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:21px;
+    color:var(--pine-light);
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .cat-head h2 .tag{
+    font-size:11px;
+    color:var(--berry);
+    background:rgba(156,59,59,0.08);
+    padding:2px 8px;
+    border-radius:20px;
+    font-family:'Inter';
+    font-weight:600;
+    letter-spacing:.03em;
+  }
+  .count{
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  ul.items{list-style:none;margin:0;padding:0;}
+  li.item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:9px 2px;
+    border-bottom:1px solid var(--line);
+  }
+  li.item:last-child{border-bottom:none;}
+  li.item .ornament{margin-top:2px;}
+  .item-body{flex:1 1 auto;min-width:0;}
+  .item-note{
+    outline:none;
+    font-size:12.5px;
+    color:var(--muted);
+    padding:1px 4px;
+    border-radius:4px;
+    margin-top:1px;
+  }
+  .item-note:focus{background:rgba(195,152,79,0.1);color:var(--ink);}
+  .item-note:empty::before{
+    content: attr(data-placeholder);
+    color:#b7ae9c;
+  }
+  .item-note a{color:var(--pine-light);}
+
+  .ornament{
+    flex:0 0 auto;
+    width:18px;height:18px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    cursor:pointer;
+    position:relative;
+    transition:background .15s ease;
+  }
+  .ornament::after{
+    content:"";
+    position:absolute;
+    top:-5px;left:50%;
+    width:2px;height:5px;
+    background:var(--muted);
+    transform:translateX(-50%);
+  }
+  .ornament.done{
+    background:var(--gold);
+  }
+
+  .item-text{
+    flex:1 1 auto;
+    outline:none;
+    font-size:15px;
+    padding:2px 4px;
+    border-radius:4px;
+  }
+  .item-text:focus{background:rgba(195,152,79,0.1);}
+  li.item.done .item-text{
+    text-decoration:line-through;
+    color:var(--muted);
+  }
+
+  .del{
+    flex:0 0 auto;
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    padding:2px 6px;
+    border-radius:6px;
+  }
+  .del:hover{color:var(--berry);background:rgba(156,59,59,0.08);}
+
+  .add-row{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+  }
+  .add-row input{
+    flex:1;
+    border:1px solid var(--line);
+    background:#fffefb;
+    border-radius:8px;
+    padding:9px 12px;
+    font-family:'Inter';
+    font-size:14px;
+    outline:none;
+  }
+  .add-row input:focus{border-color:var(--gold);}
+  .add-row button{
+    border:none;
+    background:var(--pine);
+    color:var(--gold-soft);
+    padding:0 16px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    letter-spacing:.02em;
+  }
+  .add-row button:hover{background:var(--pine-light);}
+
+  .empty{
+    color:var(--muted);
+    font-size:13px;
+    font-style:italic;
+    padding:6px 2px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top:36px;
+  }
+  .save-btn{
+    border:none;
+    background:var(--berry);
+    color:#fdf3ee;
+    padding:13px 26px;
+    border-radius:30px;
+    font-family:'Inter';
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.02em;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(156,59,59,0.25);
+  }
+  .save-btn:hover{background:#87322f;}
+  .save-note{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:10px;
+    line-height:1.5;
+  }
+
+  @media (max-width:480px){
+    h1{font-size:34px;}
+    section.category{padding:18px 16px 14px;}
+  }
+
+  [hidden]{display:none!important;}
+  .item-text,.item-note{overflow-wrap:anywhere;}
+  .add-row input{min-width:0;font-size:16px;}
+  .readonly .add-row:not(footer .add-row), .readonly .del{display:none;}
+  .readonly .ornament{cursor:default;}
+  .key-box{margin-top:16px;font-size:13px;color:var(--muted);}
+  .link-btn{margin-top:18px;background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Wishlist</div>
+    <h1>My Christmas List</h1>
+    <div class="sub" id="sub"></div>
+  </header>
+  <div class="lights"></div>
+
+  <section class="category" data-category="clothes">
+    <div class="cat-head">
+      <h2>Clothes <span class="tag">wear</span></h2>
+      <span class="count"></span>
+    </div>
+    <ul class="items"></ul>
+    <div class="add-row">
+      <input type="text" placeholder="Add a clothing item...">
+      <button type="button">Add</button>
+    </div>
+  </section>
+
+  <section class="category" data-category="tech">
+    <div class="cat-head">
+      <h2>Tech &amp; Electronics <span class="tag">gadgets</span></h2>
+      <span class="count"></span>
+    </div>
+    <ul class="items"></ul>
+    <div class="add-row">
+      <input type="text" placeholder="Add a tech item...">
+      <button type="button">Add</button>
+    </div>
+  </section>
+
+  <section class="category" data-category="other">
+    <div class="cat-head">
+      <h2>Other <span class="tag">misc</span></h2>
+      <span class="count"></span>
+    </div>
+    <ul class="items"></ul>
+    <div class="add-row">
+      <input type="text" placeholder="Add anything else...">
+      <button type="button">Add</button>
+    </div>
+  </section>
+
+  <footer>
+    <button class="save-btn" id="saveBtn" type="button" hidden>Save my list</button>
+    <div class="save-note" id="status" role="status"></div>
+    <div id="keyBox" class="key-box" hidden>
+      <label for="key">Paste your GitHub key to edit this list</label>
+      <div class="add-row"><input id="key" type="password" autocomplete="off"><button id="keyBtn" type="button">Unlock</button></div>
+    </div>
+    <button class="link-btn" id="ownerBtn" type="button">Owner sign in</button>
+  </footer>
+
+</div>
+
+<script id="initial-data" type="application/json">{
+ "clothes": [
+  {
+   "text": "Oversized Boxy 1/4 Zip Funnel Neck Scuba Sweatshirt",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-oversized-boxy-1-4-zip-funnel-neck-scuba-sweatshirt_cmm28736?colour=black"
+  },
+  {
+   "text": "Oversized Boxy Man Script Chain Stitch Rugby Polo",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-oversized-boxy-man-script-chain-stitch-rugby-polo_cmm24943?colour=black"
+  },
+  {
+   "text": "Oversized Buckle Detail Embellished Checked Overshirt",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-oversized-buckle-detail-embellished-checked-overshirt_cmm18089?colour=brown"
+  },
+  {
+   "text": "Oversized Boxy Long Sleeve Sleeve Italia Stripe Rugby Polo",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-oversized-boxy-long-sleeve-sleeve-italia-stripe-rugby-polo_cmm29829?colour=burgundy"
+  },
+  {
+   "text": "Essential Baggy Fit Rigid Washed Jeans",
+   "done": false,
+   "note": "SIZE: 30R, https://www.boohooman.com/us/product/boohooman-essential-baggy-fit-rigid-washed-jeans_cmm24744?colour=light+blue"
+  },
+  {
+   "text": "Washed Loose Fit Barrel Leg Jeans",
+   "done": false,
+   "note": "SIZE: 30R, https://www.boohooman.com/us/product/boohooman-washed-loose-fit-barrel-leg-jeans_cmm30232?colour=washed+black"
+  },
+  {
+   "text": "Certi Embroidered Quarter Zip Sweatshirt",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-certi-embroidered-quarter-zip-sweatshirt_cmm24949?colour=navy"
+  },
+  {
+   "text": "Oversized Crop Half Sleeve Mono Stripe Patch Shirt",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-oversized-crop-half-sleeve-mono-stripe-patch-shirt_cmm23934?colour=black"
+  },
+  {
+   "text": "Elasticated Waist Relaxed Fit Piping Detail Track Pants",
+   "done": false,
+   "note": "Medium, https://www.boohooman.com/us/product/boohooman-elasticated-waist-relaxed-fit-piping-detail-track-pants_bmm83266?colour=charcoal"
+  },
+  {
+   "text": "Baggy Elasticated Waist Moto Track Pants",
+   "done": false,
+   "note": "Small, Red, https://www.boohooman.com/us/product/boohooman-baggy-elasticated-waist-moto-track-pants_cmm21238?colour=black"
+  },
+  {
+   "text": "Aelfric Eden Baggy Sweatpants",
+   "done": false,
+   "note": "Small, https://www.aelfriceden.com/products/aelfric-eden-wrinkle-barrel-baggy-pants?_pos=2&_sid=f48bf355c&_ss=r&variant=45382686048418"
+  },
+  {
+   "text": "Aelfric Eden Stripe Baggy Barrel Sweatpants",
+   "done": false,
+   "note": "Small, https://www.aelfriceden.com/products/aelfric-eden-stripe-baggy-barrel-sweatpants?_pos=9&_sid=ea9febffe&_ss=r&variant=45651684262050"
+  },
+  {
+   "text": "Aelfric Eden BAGGY BARREL Jeans",
+   "done": false,
+   "note": "SIZE: 30R, https://www.aelfriceden.com/products/aelfric-eden-plaid-pocket-barrel-loose-jeans?_pos=12&_sid=ea9febffe&_ss=r&variant=45541785206946"
+  },
+  {
+   "text": "Aelfric Eden Boxy fit 77 Stripe Zip Hoodie – Acid Wash",
+   "done": false,
+   "note": "Small, https://www.aelfriceden.com/products/aelfric-eden-stripe-washed-zip-up-hoodie?_pos=18&_sid=ea9febffe&_ss=r&variant=45716242170018"
+  },
+  {
+   "text": "Aelfric Eden Contrast Stitch Baggy Barrel Sweatpants",
+   "done": false,
+   "note": "Small, https://www.aelfriceden.com/products/aelfric-eden-contrast-stitch-baggy-barrel-sweatpants?_pos=35&_sid=1364d7d6b&_ss=r&variant=47377421402274"
+  },
+  {
+   "text": "Aelfric Eden Boxy Script Embroidery Hoodie Sets",
+   "done": false,
+   "note": "Small, https://www.aelfriceden.com/products/aelfric-eden-boxy-script-embroidery-hoodie-sets-1?_pos=50&_sid=671fc13b2&_ss=r&variant=47513200296098"
+  },
+  {
+   "text": "Essential Oversized Boxy Zip Through Hoodie",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-essential-oversized-boxy-zip-through-hoodie_cmm30019?colour=black"
+  },
+  {
+   "text": "Boxy Layered 2-in-1 Shirt",
+   "done": false,
+   "note": "Small, Black, https://www.hollisterco.com/shop/us/p/boxy-layered-2-in-1-shirt-63751826?categoryId=166245&faceout=model&seq=02&gridProductPosition=81"
+  },
+  {
+   "text": "Oversized Kyoto Mountain Graphic T-shirt",
+   "done": false,
+   "note": "Small, https://www.boohooman.com/us/product/boohooman-oversized-kyoto-mountain-graphic-t-shirt_cmm25978?colour=ecru"
+  },
+  {
+   "text": "Oversized Crop Contrast Collar Badge Half Sleeve Check Shirt",
+   "done": false,
+   "note": "Medium, https://www.boohooman.com/us/product/boohooman-oversized-crop-contrast-collar-badge-half-sleeve-check-shirt_cmm33554?colour=chocolate"
+  },
+  {
+   "text": "Silver Chain",
+   "done": false
+  },
+  {
+   "text": "Gold Chain",
+   "done": false
+  },
+  {
+   "text": "Pacsun Black Lower East Soccer Jersey",
+   "done": false,
+   "note": "Small, https://www.pacsun.com/pacsun/black-lower-east-soccer-jersey-0180611140286.html?dwvar_0180611140286_color=001"
+  },
+  {
+   "text": "Bead Bracelets",
+   "done": false
+  },
+  {
+   "text": "Nikos Sculpture Homme Cologne",
+   "done": false
+  },
+  {
+   "text": "Liquid Brun Cologne",
+   "done": false
+  },
+  {
+   "text": "Midnight Marine YCZ Cologne",
+   "done": false
+  },
+  {
+   "text": "Waffle Cut Henley Shirts",
+   "done": false,
+   "note": "Small, https://www.hollisterco.com/shop/us/mens"
+  }
+ ],
+ "tech": [
+  {
+   "text": "Airpods",
+   "done": false
+  },
+  {
+   "text": "New Mic",
+   "done": false
+  },
+  {
+   "text": "New Headset",
+   "done": false
+  },
+  {
+   "text": "Keyboard parts",
+   "done": false
+  }
+ ],
+ "other": [
+  {
+   "text": "Type Fusion Clay",
+   "done": false,
+   "note": "https://shoptypehair.com/products/type-fusion-clay?_pos=1&_sid=255b9884e&_ss=r"
+  },
+  {
+   "text": "Type Texture Spray",
+   "done": false,
+   "note": "https://shoptypehair.com/products/inthecut-mango-sea-salt-spray"
+  },
+  {
+   "text": "Hair Diffuser Attachment",
+   "done": false
+  },
+  {
+   "text": "Hempz Lotion",
+   "done": false
+  }
+ ]
+}</script>
+<script>
+(function(){
+  let data = JSON.parse(document.getElementById('initial-data').textContent);
+  // Address looks like https://USERNAME.github.io/REPO/
+  const user = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : null;
+  const repo = user && (location.pathname.split('/').filter(s => s && !s.endsWith('.html'))[0] || location.hostname);
+  const api = user && `https://api.github.com/repos/${user}/${repo}/contents/list.json`;
+  const KEY = 'christmas-list-key:' + repo;
+
+  let token = null;
+  try { token = localStorage.getItem(KEY); } catch(e){}
+  let editing = false, dirty = false, saving = false, sha = null;
+
+  const $ = id => document.getElementById(id);
+  const sections = document.querySelectorAll('section.category');
+  const status = msg => { $('status').textContent = msg; };
+
+  const toB64 = s => btoa(Array.from(new TextEncoder().encode(s), b => String.fromCharCode(b)).join(''));
+  const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')), c => c.charCodeAt(0)));
+
+  function linkify(el, str){
+    el.textContent = '';
+    String(str || '').split(/(https?:\/\/[^\s]+)/g).forEach((part, i) => {
+      if(i % 2){
+        const a = document.createElement('a');
+        a.href = part; a.textContent = part; a.target = '_blank'; a.rel = 'noopener';
+        el.appendChild(a);
+      } else if(part) el.appendChild(document.createTextNode(part));
+    });
+  }
+
+  function changed(){ dirty = true; status('You have unsaved changes.'); }
+
+  function render(){
+    document.body.classList.toggle('readonly', !editing);
+    $('sub').textContent = editing
+      ? "Click text to edit · tap the circle when you've got it · press Save when done"
+      : 'Tap a link to see the item';
+    $('saveBtn').hidden = !editing;
+    $('ownerBtn').textContent = editing ? 'Sign out' : 'Owner sign in';
+
+    sections.forEach(sec => {
+      const cat = sec.dataset.category;
+      const list = sec.querySelector('ul.items');
+      const items = data[cat] || (data[cat] = []);
+      const count = () => sec.querySelector('.count').textContent =
+        items.length ? items.filter(i => !i.done).length + ' left' : '';
+      list.textContent = '';
+      if(!items.length){
+        const empty = document.createElement('li');
+        empty.className = 'empty';
+        empty.textContent = 'Nothing here yet.';
+        list.appendChild(empty);
+      }
+      items.forEach((item, idx) => {
+        const make = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
+        const li = make('li', 'item' + (item.done ? ' done' : ''));
+        const orb = make('div', 'ornament' + (item.done ? ' done' : ''));
+        const body = make('div', 'item-body');
+        const text = make('div', 'item-text');
+        const note = make('div', 'item-note');
+        text.textContent = item.text;
+        linkify(note, item.note);
+        body.append(text, note);
+        li.append(orb, body);
+        if(editing){
+          orb.addEventListener('click', () => { item.done = !item.done; changed(); render(); });
+          text.contentEditable = note.contentEditable = 'true';
+          note.dataset.placeholder = 'size / where to get it / paste a link...';
+          text.addEventListener('input', () => { item.text = text.textContent.trim(); changed(); });
+          note.addEventListener('focus', () => { note.textContent = item.note || ''; });
+          note.addEventListener('input', () => { item.note = note.textContent.trim(); changed(); });
+          note.addEventListener('blur', () => linkify(note, item.note));
+          [text, note].forEach(el => el.addEventListener('keydown', e => {
+            if(e.key === 'Enter'){ e.preventDefault(); el.blur(); }
+          }));
+          const del = make('button', 'del');
+          del.type = 'button';
+          del.textContent = '×';
+          del.setAttribute('aria-label', 'Remove ' + item.text);
+          del.addEventListener('click', () => { items.splice(idx, 1); changed(); render(); });
+          li.appendChild(del);
+        }
+        list.appendChild(li);
+      });
+      count();
+    });
+  }
+
+  function request(options, raw){
+    const headers = { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+    if(token) headers.Authorization = 'Bearer ' + token;
+    return fetch(api, Object.assign({ headers, cache: 'no-store' }, options));
+  }
+
+  // Get the newest saved list
+  async function load(){
+    if(!api || dirty || saving) return;
+    try{
+      if(editing){
+        const r = await request();
+        if(r.ok){
+          const file = await r.json();
+          if(dirty || saving || file.sha === sha) return;
+          sha = file.sha;
+          data = JSON.parse(fromB64(file.content));
+          render();
+        }
+        return;
+      }
+      let r = await request({}, true);
+      // GitHub limits anonymous requests, so fall back to the website's own copy
+      if(!r.ok) r = await fetch('list.json?t=' + Date.now(), { cache: 'no-store' });
+      if(r.ok){
+        const next = await r.json();
+        if(JSON.stringify(next) !== JSON.stringify(data)){ data = next; render(); }
+      }
+    } catch(e){ /* offline: keep what is showing */ }
+  }
+
+  async function save(){
+    if(saving) return;
+    saving = true;
+    $('saveBtn').disabled = true;
+    status('Saving...');
+    const snapshot = JSON.stringify(data, null, 2);
+    try{
+      const body = { message: 'Update list', content: toB64(snapshot) };
+      if(sha) body.sha = sha;
+      const r = await request({ method: 'PUT', body: JSON.stringify(body) });
+      if(r.ok){
+        sha = (await r.json()).content.sha;
+        dirty = JSON.stringify(data, null, 2) !== snapshot;
+        status(dirty ? 'Saved. You have newer unsaved changes.' : 'Saved. Everyone sees the new list within a few minutes.');
+      } else if(r.status === 409 || r.status === 422){
+        status('Not saved: the list was changed on another device. Reload the page, then make your change again.');
+      } else {
+        status('Not saved. Check that your key is current and has Contents read and write access (error ' + r.status + ').');
+      }
+    } catch(e){
+      status('Not saved. Check your internet connection and press Save again.');
+    }
+    saving = false;
+    $('saveBtn').disabled = false;
+  }
+
+  async function unlock(key){
+    if(!api){ status('Editing works once the page is on GitHub Pages.'); return; }
+    token = key;
+    status('Checking key...');
+    try{
+      const r = await fetch(`https://api.github.com/repos/${user}/${repo}`, { headers: { Authorization: 'Bearer ' + key } });
+      const info = r.ok ? await r.json() : null;
+      if(!info || !info.permissions || !info.permissions.push) throw new Error('refused');
+      const f = await request();
+      if(f.ok){
+        const file = await f.json();
+        sha = file.sha;
+        data = JSON.parse(fromB64(file.content));
+      } else if(f.status !== 404) throw new Error('read failed');
+    } catch(e){
+      token = null;
+      status('That key did not work. Check it and try again.');
+      return;
+    }
+    try { localStorage.setItem(KEY, key); } catch(e){}
+    editing = true;
+    $('keyBox').hidden = true;
+    $('key').value = '';
+    status('');
+    render();
+  }
+
+  sections.forEach(sec => {
+    const cat = sec.dataset.category;
+    const input = sec.querySelector('.add-row input');
+    function addItem(){
+      const val = input.value.trim();
+      if(!val || !editing) return;
+      data[cat].push({ text: val, done: false });
+      input.value = '';
+      changed(); render();
+    }
+    sec.querySelector('.add-row button').addEventListener('click', addItem);
+    input.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addItem(); } });
+  });
+
+  $('saveBtn').addEventListener('click', save);
+  $('keyBtn').addEventListener('click', () => { const k = $('key').value.trim(); if(k) unlock(k); });
+  $('ownerBtn').addEventListener('click', () => {
+    if(!editing){ $('keyBox').hidden = !$('keyBox').hidden; return; }
+    if(dirty){ status('Save your changes before signing out.'); return; }
+    try { localStorage.removeItem(KEY); } catch(e){}
+    token = null; editing = false; sha = null; status(''); render();
+  });
+  window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) load(); });
+  setInterval(() => { if(!document.hidden) load(); }, 90000);
+
+  render();
+  if(token) unlock(token); else load();
+})();
+</script>
+</body></html>
