@@ -101,12 +101,14 @@
       "note": "Medium, https://www.boohooman.com/us/product/boohooman-oversized-crop-contrast-collar-badge-half-sleeve-check-shirt_cmm33554?colour=chocolate"
     },
     {
-      "text": "Silver Chain",
-      "done": false
+      "text": "Silver Chain (1st Choice)",
+      "done": false,
+      "note": "Amazon"
     },
     {
-      "text": "Gold Chain",
-      "done": false
+      "text": "Gold Chain (2nd Choice)",
+      "done": false,
+      "note": "Amazon"
     },
     {
       "text": "Pacsun Black Lower East Soccer Jersey",
@@ -118,16 +120,19 @@
       "done": false
     },
     {
-      "text": "Nikos Sculpture Homme Cologne",
-      "done": false
+      "text": "Nikos Sculpture Homme Cologne (2nd Choice)",
+      "done": false,
+      "note": "https://www.walmart.com/ip/Sculpture-Homme-by-Nikos-3-4-oz-Eau-De-Toilette-Spray-for-Men/171207802?utm_medium=feed&utm_source=chatgpt.com"
     },
     {
-      "text": "Liquid Brun Cologne",
-      "done": false
+      "text": "Liquid Brun Cologne (3rd Choice)",
+      "done": false,
+      "note": "https://perfumania.com/products/liquid-brun-cologne?utm_campaign=openai_catalog&utm_content=product_card&utm_medium=feed&variant=41767053688965&utm_source=chatgpt.com"
     },
     {
-      "text": "Midnight Marine YCZ Cologne",
-      "done": false
+      "text": "Midnight Marine YCZ Cologne (1st Choice)",
+      "done": false,
+      "note": "https://www.yczfragrance.com/products/ycz-charm-unfolds-marine-cologne?utm_source=chatgpt.com"
     },
     {
       "text": "Waffle Cut Henley Shirts",
@@ -137,12 +142,13 @@
   ],
   "tech": [
     {
-      "text": "Airpods",
+      "text": "Airpods PLEASE",
       "done": false
     },
     {
       "text": "New Mic",
-      "done": false
+      "done": false,
+      "note": "https://www.walmart.com/ip/ZealSound-Microphone-PC-USB-Condenser-Gaming-Mic-Noise-Reduction-Gain-Control-Mute-Zero-Latency-Monitoring-RGB-Lighting-Boom-Arm-Tripod-Stand-Mac-iPh/5498210000?classType=VARIANT&athbdg=L1800&adsRedirect=true"
     },
     {
       "text": "New Headset",
@@ -178,6 +184,10 @@
     },
     {
       "text": "Hempz Lotion",
+      "done": false
+    },
+    {
+      "text": "Wallet",
       "done": false
     }
   ]
